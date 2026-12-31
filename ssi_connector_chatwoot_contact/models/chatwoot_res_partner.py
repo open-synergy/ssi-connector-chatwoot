@@ -67,15 +67,18 @@ class ChatwootResPartner(models.Model):
         """
         for binding in self.sudo():
             if not binding._check_chatwoot_binding_unique_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Bind partner to Chatwoot backend
 Database ID: %s
 Problem: A Chatwoot binding already exists for this partner and backend
 Solution: Edit the existing binding instead of creating another one
-""" % (
-                    binding.id,
+"""
+                    )
+                    % (binding.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_binding_unique_condition(self):
         """Tell whether no other binding shares partner and backend.

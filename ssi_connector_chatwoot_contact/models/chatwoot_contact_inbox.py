@@ -75,15 +75,18 @@ class ChatwootContactInbox(models.Model):
         """
         for record in self.sudo():
             if not record._check_chatwoot_contact_inbox_unique_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save Chatwoot contact inbox binding
 Database ID: %s
 Problem: A binding already exists for this contact and inbox
 Solution: Edit the existing binding instead of creating another one
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_contact_inbox_unique_condition(self):
         """Tell whether no other binding shares contact and inbox.
@@ -113,15 +116,18 @@ Solution: Edit the existing binding instead of creating another one
         """
         for record in self.sudo():
             if not record._check_chatwoot_contact_inbox_backend_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save Chatwoot contact inbox binding
 Database ID: %s
 Problem: The contact and the inbox belong to different backends
 Solution: Select an inbox of the backend of the contact binding
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_contact_inbox_backend_condition(self):
         """Tell whether contact binding and inbox share the same backend.
