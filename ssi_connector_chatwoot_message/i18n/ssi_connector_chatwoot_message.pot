@@ -14,6 +14,50 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_connector_chatwoot_message
+#: code:addons/ssi_connector_chatwoot_message/models/chatwoot_conversation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save Chatwoot conversation binding\n"
+"Database ID: %s\n"
+"Problem: A conversation already exists for this contact inbox\n"
+"Solution: Reuse the existing conversation instead of creating another one\n"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
+#: code:addons/ssi_connector_chatwoot_message/models/res_partner.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save partner Chatwoot notification\n"
+"Database ID: %s\n"
+"Problem: Notify via Chatwoot needs a Chatwoot inbox\n"
+"Solution: Select a Chatwoot inbox or disable Notify via Chatwoot\n"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
+#: code:addons/ssi_connector_chatwoot_message/models/res_users.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save user notification policy\n"
+"Database ID: %s\n"
+"Problem: Handle by Chatwoot needs a Chatwoot inbox\n"
+"Solution: Select a Chatwoot inbox or choose another notification policy\n"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
+#: code:addons/ssi_connector_chatwoot_message/wizards/mail_compose_message.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Send message via Chatwoot\n"
+"Database ID: %s\n"
+"Problem: No Chatwoot inbox is selected\n"
+"Solution: Select a Chatwoot inbox or send the message via Email\n"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
 #: code:addons/ssi_connector_chatwoot_message/components/conversation.py:0
 #: code:addons/ssi_connector_chatwoot_message/components/mail_notification.py:0
 #, python-format
@@ -255,6 +299,11 @@ msgid "Inbox"
 msgstr ""
 
 #. module: ssi_connector_chatwoot_message
+#: model:ir.model.fields,help:ssi_connector_chatwoot_message.field_chatwoot_mail_notification__name
+msgid "Inbox, recipient and message date of this binding"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
 #: model:ir.model.fields,field_description:ssi_connector_chatwoot_message.field_chatwoot_conversation____last_update
 #: model:ir.model.fields,field_description:ssi_connector_chatwoot_message.field_chatwoot_mail_notification____last_update
 #: model:ir.model.fields,field_description:ssi_connector_chatwoot_message.field_mail_compose_message____last_update
@@ -286,6 +335,11 @@ msgstr ""
 #. module: ssi_connector_chatwoot_message
 #: model:ir.model,name:ssi_connector_chatwoot_message.model_mail_notification
 msgid "Message Notifications"
+msgstr ""
+
+#. module: ssi_connector_chatwoot_message
+#: model:ir.model.fields,field_description:ssi_connector_chatwoot_message.field_chatwoot_mail_notification__name
+msgid "Name"
 msgstr ""
 
 #. module: ssi_connector_chatwoot_message
