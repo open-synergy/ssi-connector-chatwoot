@@ -3,7 +3,7 @@
 
 {
     "name": "Chatwoot Connector - Message",
-    "version": "14.0.1.2.0",
+    "version": "14.0.1.2.1",
     "category": "Connector",
     "author": "PT. Simetri Sinergi Indonesia",
     "website": "https://simetri-sinergi.id",

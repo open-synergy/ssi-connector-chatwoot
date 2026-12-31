@@ -21,9 +21,9 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_connector_chatwoot](ssi_connector_chatwoot/) | 14.0.2.2.2 |  | Chatwoot Connector
-[ssi_connector_chatwoot_contact](ssi_connector_chatwoot_contact/) | 14.0.2.1.2 |  | Chatwoot Connector - Contact
-[ssi_connector_chatwoot_message](ssi_connector_chatwoot_message/) | 14.0.1.2.0 |  | Chatwoot Connector - Message
+[ssi_connector_chatwoot](ssi_connector_chatwoot/) | 14.0.2.2.3 |  | Chatwoot Connector
+[ssi_connector_chatwoot_contact](ssi_connector_chatwoot_contact/) | 14.0.2.1.3 |  | Chatwoot Connector - Contact
+[ssi_connector_chatwoot_message](ssi_connector_chatwoot_message/) | 14.0.1.2.1 |  | Chatwoot Connector - Message
 
 [//]: # (end addons)
 
