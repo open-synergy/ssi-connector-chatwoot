@@ -16,6 +16,7 @@ class ChatwootConversation(models.Model):
     _inherit = "external.binding"
     _description = "Chatwoot Conversation Binding"
     _order = "id desc"
+    _rec_name = "contact_inbox_id"
 
     contact_inbox_id = fields.Many2one(
         comodel_name="chatwoot.contact.inbox",
@@ -49,15 +50,18 @@ class ChatwootConversation(models.Model):
         """
         for record in self.sudo():
             if not record._check_chatwoot_conversation_unique_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save Chatwoot conversation binding
 Database ID: %s
 Problem: A conversation already exists for this contact inbox
 Solution: Reuse the existing conversation instead of creating another one
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_conversation_unique_condition(self):
         """Tell whether no other conversation shares the contact inbox.

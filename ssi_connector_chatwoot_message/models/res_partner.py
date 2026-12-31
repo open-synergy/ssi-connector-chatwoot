@@ -32,15 +32,18 @@ class ResPartner(models.Model):
         """
         for partner in self.sudo():
             if not partner._check_chatwoot_inbox_required_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save partner Chatwoot notification
 Database ID: %s
 Problem: Notify via Chatwoot needs a Chatwoot inbox
 Solution: Select a Chatwoot inbox or disable Notify via Chatwoot
-""" % (
-                    partner.id,
+"""
+                    )
+                    % (partner.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_inbox_required_condition(self):
         """Tell whether a partner notified via Chatwoot has an inbox.

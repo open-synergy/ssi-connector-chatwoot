@@ -42,15 +42,18 @@ class ResUsers(models.Model):
         """
         for user in self.sudo():
             if not user._check_chatwoot_inbox_required_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save user notification policy
 Database ID: %s
 Problem: Handle by Chatwoot needs a Chatwoot inbox
 Solution: Select a Chatwoot inbox or choose another notification policy
-""" % (
-                    user.id,
+"""
+                    )
+                    % (user.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_inbox_required_condition(self):
         """Tell whether a Chatwoot user has an inbox.
