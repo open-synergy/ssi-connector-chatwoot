@@ -63,15 +63,18 @@ class ChatwootInbox(models.Model):
         """
         for inbox in self.sudo():
             if not inbox._check_chatwoot_inbox_unique_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Save Chatwoot inbox
 Database ID: %s
 Problem: An inbox with the same Chatwoot ID already exists for this backend
 Solution: Edit the existing inbox instead of creating another one
-""" % (
-                    inbox.id,
+"""
+                    )
+                    % (inbox.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_inbox_unique_condition(self):
         """Tell whether no other inbox shares backend and Chatwoot ID.

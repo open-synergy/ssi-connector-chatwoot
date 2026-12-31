@@ -68,3 +68,34 @@ scenarios:
           name: "Yaml Telegram Duplicate"
           backend_id: "REC: backend.id"
           chatwoot_id: "22"
+
+  - name: "Accept two inboxes with different Chatwoot IDs"
+    steps:
+      - step: "Create first inbox"
+        action: "create"
+        model: "chatwoot.inbox"
+        save_as: "first_inbox"
+        values:
+          name: "Yaml Email"
+          backend_id: "REC: backend.id"
+          chatwoot_id: "31"
+
+      - step: "Create second inbox on the same backend"
+        action: "create"
+        model: "chatwoot.inbox"
+        save_as: "second_inbox"
+        values:
+          name: "Yaml Web Widget"
+          backend_id: "REC: backend.id"
+          chatwoot_id: "32"
+
+      - step: "Second inbox is saved"
+        action: "assert"
+        target: "second_inbox"
+        asserts:
+          chatwoot_id:
+            type: "value"
+            expected: "32"
+          backend_id:
+            type: "m2o"
+            expected: "REC: backend"
