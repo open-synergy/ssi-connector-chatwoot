@@ -35,15 +35,18 @@ class MailComposeMessage(models.TransientModel):
         """
         for record in self.sudo():
             if not record._check_chatwoot_inbox_id_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Send message via Chatwoot
 Database ID: %s
 Problem: No Chatwoot inbox is selected
 Solution: Select a Chatwoot inbox or send the message via Email
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_chatwoot_inbox_id_condition(self):
         """Tell whether a Chatwoot delivery has an inbox.

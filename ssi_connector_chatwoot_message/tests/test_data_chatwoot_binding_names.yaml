@@ -1,0 +1,147 @@
+setup:
+  steps:
+    - step: "Create Chatwoot backend"
+      action: "create"
+      model: "chatwoot.backend"
+      save_as: "backend"
+      values:
+        name: "CI Binding Name Backend"
+        url: "https://chatwoot.example.com"
+        account_id: 1
+        api_token: "test-token"
+
+    - step: "Create inbox that allows outgoing messages"
+      action: "create"
+      model: "chatwoot.inbox"
+      save_as: "inbox"
+      values:
+        name: "CI Binding Name Inbox"
+        backend_id: "REC: backend.id"
+        chatwoot_id: "14"
+        allow_outgoing: true
+
+    - step: "Create the recipient partner"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner"
+      values:
+        name: "CI Binding Name Recipient"
+
+    - step: "Create the contact binding of the partner"
+      action: "create"
+      model: "chatwoot.res.partner"
+      save_as: "partner_binding"
+      context:
+        connector_no_export: true
+      values:
+        odoo_id: "REC: partner.id"
+        backend_id: "REC: backend.id"
+
+    - step: "Create the contact inbox binding"
+      action: "create"
+      model: "chatwoot.contact.inbox"
+      save_as: "contact_inbox"
+      values:
+        partner_binding_id: "REC: partner_binding.id"
+        inbox_id: "REC: inbox.id"
+
+    - step: "Create the message with a fixed date"
+      action: "create"
+      model: "mail.message"
+      save_as: "message"
+      values:
+        message_type: "comment"
+        subject: "CI Binding Name Subject"
+        date: "2026-01-02 03:04:05"
+
+scenarios:
+  - name: "Conversation is named after its contact inbox"
+    steps:
+      - step: "Create the conversation of the contact inbox"
+        action: "create"
+        model: "chatwoot.conversation"
+        save_as: "conversation"
+        values:
+          contact_inbox_id: "REC: contact_inbox.id"
+
+      - step: "The display name is the one of the contact inbox"
+        action: "assert"
+        target: "conversation"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "CI Binding Name Recipient / CI Binding Name Inbox"
+          contact_inbox_id.display_name:
+            type: "value"
+            expected: "CI Binding Name Recipient / CI Binding Name Inbox"
+
+      - step: "A second conversation of the contact inbox is rejected"
+        action: "create"
+        model: "chatwoot.conversation"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists"
+        values:
+          contact_inbox_id: "REC: contact_inbox.id"
+
+  - name: "Message binding is named after inbox, recipient and date"
+    steps:
+      - step: "Create the Chatwoot notification of the recipient"
+        action: "create"
+        model: "mail.notification"
+        save_as: "notification"
+        values:
+          mail_message_id: "REC: message.id"
+          res_partner_id: "REC: partner.id"
+          notification_type: "chatwoot"
+
+      - step: "Create the message binding"
+        action: "create"
+        model: "chatwoot.mail.notification"
+        save_as: "binding"
+        context:
+          connector_no_export: true
+        values:
+          odoo_id: "REC: notification.id"
+          inbox_id: "REC: inbox.id"
+
+      - step: "The name holds inbox, recipient and message date"
+        action: "assert"
+        target: "binding"
+        asserts:
+          name:
+            type: "value"
+            expected: >-
+              CI Binding Name Inbox / CI Binding Name Recipient / 2026-01-02 03:04:05
+          display_name:
+            type: "value"
+            expected: >-
+              CI Binding Name Inbox / CI Binding Name Recipient / 2026-01-02 03:04:05
+
+  - name: "Message binding name skips an empty recipient"
+    steps:
+      - step: "Create a Chatwoot notification without recipient"
+        action: "create"
+        model: "mail.notification"
+        save_as: "notification"
+        values:
+          mail_message_id: "REC: message.id"
+          notification_type: "chatwoot"
+
+      - step: "Create the message binding"
+        action: "create"
+        model: "chatwoot.mail.notification"
+        save_as: "binding"
+        context:
+          connector_no_export: true
+        values:
+          odoo_id: "REC: notification.id"
+          inbox_id: "REC: inbox.id"
+
+      - step: "The name holds inbox and message date only"
+        action: "assert"
+        target: "binding"
+        asserts:
+          name:
+            type: "value"
+            expected: "CI Binding Name Inbox / 2026-01-02 03:04:05"

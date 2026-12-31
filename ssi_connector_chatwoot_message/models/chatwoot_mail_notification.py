@@ -1,7 +1,7 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html)
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ChatwootMailNotification(models.Model):
@@ -16,6 +16,13 @@ class ChatwootMailNotification(models.Model):
     _description = "Chatwoot Message Binding"
     _order = "id desc"
 
+    name = fields.Char(
+        string="Name",
+        compute="_compute_name",
+        compute_sudo=True,
+        store=True,
+        help="Inbox, recipient and message date of this binding",
+    )
     odoo_id = fields.Many2one(
         comodel_name="mail.notification",
         string="Notification",
@@ -51,6 +58,27 @@ class ChatwootMailNotification(models.Model):
         string="Last Synchronization",
         help="Date of the last export of this message",
     )
+
+    @api.depends(
+        "inbox_id.name",
+        "odoo_id.res_partner_id.name",
+        "odoo_id.mail_message_id.date",
+    )
+    def _compute_name(self):
+        """Compute the name as ``<inbox> / <recipient> / <date>``.
+
+        The date is the one of the notified message. Empty parts are left
+        out.
+        """
+        for record in self:
+            notification = record.odoo_id
+            parts = (
+                record.inbox_id.name,
+                notification.res_partner_id.name,
+                fields.Datetime.to_string(notification.mail_message_id.date),
+            )
+            result = " / ".join(part for part in parts if part)
+            record.name = result
 
     def export_record(self):
         """Export this message to Chatwoot.
